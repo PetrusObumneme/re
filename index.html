@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RecoverMyMoney — Report a Payment</title>
+  <meta name="description" content="Submit details and evidence of taken payments. We'll contact you with next steps."/>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>RecoverMyMoney</h1>
+        <p class="tag">Submit a report — we will contact you with the next steps.</p>
+      </div>
+      <div class="contact">
+        <span id="support-email">support@yourdomain.com</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <div class="intro-left">
+        <h2>Report a taken payment</h2>
+        <p>Provide the transaction details and attach any evidence (screenshots, chats, receipts). We will review and contact you.</p>
+
+        <ul class="benefits">
+          <li>Organize your evidence for banks/regulators</li>
+          <li>Pre-filled complaint templates</li>
+          <li>Fast intake — submit in under 5 minutes</li>
+        </ul>
+      </div>
+
+      <div class="intro-right">
+        <form id="reportForm" class="form" autocomplete="off">
+          <input type="hidden" name="_subject" value="New recovery report">
+
+          <label class="field">
+            <span>Full name</span>
+            <input name="name" required />
+          </label>
+
+          <label class="field">
+            <span>Email (best contact)</span>
+            <input name="email" type="email" required />
+          </label>
+
+          <label class="field">
+            <span>Phone (optional)</span>
+            <input name="phone" inputmode="tel" />
+          </label>
+
+          <div class="row two-cols">
+            <label class="field">
+              <span>Amount (e.g., NGN 5,000)</span>
+              <input name="amount" required />
+            </label>
+
+            <label class="field">
+              <span>Transaction reference (if any)</span>
+              <input name="tx_ref" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Short description</span>
+            <textarea name="details" rows="4" required></textarea>
+          </label>
+
+          <label class="field">
+            <span>Attach evidence (screenshots, chats, PDF) — optional</span>
+            <input id="evidence" name="evidence" type="file" multiple accept="image/*,application/pdf" />
+            <div class="small">Max 5 files, 5MB each.</div>
+            <div id="fileList" class="file-list"></div>
+          </label>
+
+          <label class="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <div>
+              <div class="consent-line">I consent to my details being used to attempt recovery and to be contacted regarding this report.</div>
+            </div>
+          </label>
+
+          <div class="actions">
+            <button id="submitBtn" type="submit" class="btn primary">Submit report</button>
+            <button id="clearBtn" type="button" class="btn outline">Clear</button>
+          </div>
+
+          <div id="status" class="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> RecoverMyMoney</div>
+      <div class="note">Do not include full card numbers. Replace the contact email in the header before publishing.</div>
+    </footer>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
